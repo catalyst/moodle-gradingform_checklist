@@ -43,11 +43,11 @@ $controller = $manager->get_controller('checklist');
 $options = $controller->get_options();
 
 if (!$controller->is_form_defined() || empty($options['alwaysshowdefinition'])) {
-    throw new moodle_exception('nopermissions', 'error', '', get_string('previewchecklist', 'gradingform_checklist'));
+    throw new \core\exception\moodle_exception('nopermissions', 'error', '', get_string('previewchecklist', 'gradingform_checklist'));
 }
 
 $title = get_string('gradingof', 'gradingform_checklist', $manager->get_area_title());
-$PAGE->set_url(new moodle_url('/grade/grading/form/checklist/preview.php', array('areaid' => $areaid)));
+$PAGE->set_url(new \core\url('/grade/grading/form/checklist/preview.php', array('areaid' => $areaid)));
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
